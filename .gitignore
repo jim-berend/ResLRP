@@ -1,0 +1,20 @@
+# allowlist: ignore everything, then un-ignore what ships
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/pyproject.toml
+!/uv.lock
+!/.pre-commit-config.yaml
+!/LICENSE
+!/src/
+!/tests/
+!/notebooks/
+!/skills/
+!/assets/
+# re-block inside kept folders
+**/__pycache__/
+**/*.pyc
+**/*.safetensors
+**/.env
+**/.ipynb_checkpoints/

@@ -1,0 +1,67 @@
+[project]
+name = "reslrp"
+version = "1.0.0"
+description = "ResLRP: residual-aware layer-wise relevance propagation for transformers — patcher, rules, checks and evals."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Jim Berend" }]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "einops>=0.8", "timm>=1.0", "torchvision>=0.19"]
+
+[project.urls]
+Homepage = "https://github.com/jim-berend/ResLRP"
+Repository = "https://github.com/jim-berend/ResLRP"
+Issues = "https://github.com/jim-berend/ResLRP/issues"
+Paper = "https://arxiv.org/abs/2609.17152"
+
+[project.optional-dependencies]
+vlm = ["transformers>=5.20,<6", "numpy"]
+lxt = [
+    "lxt @ git+https://github.com/rachtibat/LRP-eXplains-Transformers@f04344177551bfcc3665e88afe96501f43fe560b",
+]
+eval = ["datasets>=3"]
+notebooks = ["matplotlib>=3.8", "jupyter", "pillow"]
+all = ["reslrp[vlm,lxt,eval,notebooks]"]
+
+[dependency-groups]
+dev = ["ruff>=0.14", "pytest>=8.4", "pre-commit>=4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true # the lxt extra pins upstream main by commit
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reslrp"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+extend-select = ["UP", "D"]
+ignore = [
+    "D205",
+    "D200",
+    "D102",
+    "D105",
+    "D107",
+] # methods and __init__ are documented on their class
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+"notebooks/**" = ["D"] # markdown cells document the code
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a CUDA device and model downloads (deselected by default)",
+    "notebook: executes the tutorial notebooks, downloads checkpoints (deselected by default)",
+]
+addopts = "-m 'not gpu and not notebook'"
